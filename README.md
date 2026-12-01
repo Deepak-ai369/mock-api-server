@@ -1,0 +1,25 @@
+# mock-api-server
+
+Frontend work gets blocked when the backend is not ready, and a mock that always returns 200 instantly hides real bugs. This serves fake endpoints from one JSON file and can add delays and random failures, so you can see how your UI handles a slow or flaky API.
+
+Each route in `routes.json`:
+
+| field | meaning | default |
+|---|---|---|
+| method, path | what to match | required |
+| status | response code | 200 |
+| body | any JSON | null |
+| delayMs | wait before answering | 0 |
+| errorRate | chance (0 to 1) of returning an error | 0 |
+| errorStatus | status used for injected errors | 500 |
+
+Unknown routes return 404 JSON. CORS is open (`*`) for local development. No dependencies, Java 11+.
+
+## Run
+
+```bash
+mkdir out && javac -d out src/main/java/dev/deepak/mockapi/*.java
+java -cp out dev.deepak.mockapi.MockServer samples/routes.json 3000
+curl localhost:3000/users
+curl -X POST localhost:3000/orders   # fails about half the time with 503
+```

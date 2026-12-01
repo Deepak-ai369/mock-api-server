@@ -1,0 +1,5 @@
+[
+  {"method":"GET","path":"/users","status":200,"body":[{"id":1,"name":"Asha"},{"id":2,"name":"Ravi"}]},
+  {"method":"GET","path":"/slow","delayMs":1500,"body":{"ok":true}},
+  {"method":"POST","path":"/orders","status":201,"errorRate":0.5,"errorStatus":503,"body":{"id":42}}
+]
