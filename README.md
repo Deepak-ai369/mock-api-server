@@ -1,5 +1,7 @@
 # mock-api-server
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Frontend work gets blocked when the backend is not ready, and a mock that always returns 200 instantly hides real bugs. This serves fake endpoints from one JSON file and can add delays and random failures, so you can see how your UI handles a slow or flaky API.
 
 Each route in `routes.json`:
@@ -23,3 +25,7 @@ java -cp out dev.deepak.mockapi.MockServer samples/routes.json 3000
 curl localhost:3000/users
 curl -X POST localhost:3000/orders   # fails about half the time with 503
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
