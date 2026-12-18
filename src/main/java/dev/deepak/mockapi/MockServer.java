@@ -18,6 +18,22 @@ public class MockServer {
 
     static double num(Map<String, Object> r, String k, double def) { return r.get(k) instanceof Double ? (Double) r.get(k) : def; }
 
+    static boolean matches(String pattern, String path) {
+        if (pattern.equals(path)) return true;
+        if (!pattern.contains("/:")) return false;
+        String[] parts = pattern.split("/", -1);
+        String[] values = path.split("/", -1);
+        if (parts.length != values.length) return false;
+        for (int i = 0; i < parts.length; i++) {
+            if (parts[i].startsWith(":") && parts[i].length() > 1) {
+                if (values[i].isEmpty()) return false;
+            } else if (!parts[i].equals(values[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static HttpServer start(Path routesFile, int port) throws IOException {
         List<?> routes = (List<?>) MiniJson.parse(new String(Files.readAllBytes(routesFile), StandardCharsets.UTF_8));
         Random rnd = new Random();
@@ -27,7 +43,8 @@ public class MockServer {
             ex.getRequestBody().readAllBytes();
             for (Object o : routes) {
                 Map<String, Object> r = m(o);
-                if (!method.equalsIgnoreCase(String.valueOf(r.get("method"))) || !path.equals(r.get("path"))) continue;
+                if (!method.equalsIgnoreCase(String.valueOf(r.get("method"))) || !(r.get("path") instanceof String)
+                        || !matches((String) r.get("path"), path)) continue;
                 try { Thread.sleep((long) num(r, "delayMs", 0)); } catch (InterruptedException ignored) { }
                 boolean fail = rnd.nextDouble() < num(r, "errorRate", 0);
                 int status = fail ? (int) num(r, "errorStatus", 500) : (int) num(r, "status", 200);

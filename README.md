@@ -8,7 +8,8 @@ Each route in `routes.json`:
 
 | field | meaning | default |
 |---|---|---|
-| method, path | what to match | required |
+| method | HTTP method | required |
+| path | literal path or a pattern like `/users/:id`. Each `:name` matches one non-empty segment. The first matching route wins. | required |
 | status | response code | 200 |
 | body | any JSON | null |
 | delayMs | wait before answering | 0 |
@@ -23,6 +24,7 @@ Unknown routes return 404 JSON. CORS is open (`*`) for local development. No dep
 mkdir out && javac -d out src/main/java/dev/deepak/mockapi/*.java
 java -cp out dev.deepak.mockapi.MockServer samples/routes.json 3000
 curl localhost:3000/users
+curl localhost:3000/users/42   # the configured body is static for every ID
 curl -X POST localhost:3000/orders   # fails about half the time with 503
 ```
 
